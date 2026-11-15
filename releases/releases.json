@@ -1,77 +1,64 @@
 {
   "releases": [
     {
-      "version": "0.3.0",
-      "date": "2026-08-26",
-      "firefox": "strava-athlete-filters-0.3.0.xpi",
-      "chrome": "strava-athlete-filters-0.3.0.zip",
-      "description": "Release version 0.3.0",
+      "version": "0.4.0",
+      "date": "2026-11-15",
+      "firefox": "strava-athlete-filters-0.4.0.xpi",
+      "chrome": "strava-athlete-filters-0.4.0.zip",
+      "description": "Release version 0.4.0",
       "changes": [
         {
           "type": "added",
-          "text": "**Kudos rate-limit budget** — bulk kudos now tracks how many kudos have been given in a rolling window and stops before Strava's limit is hit instead of firing clicks that silently fail (see `docs/KUDOS-RATE-LIMIT.md`)"
+          "text": "**Filter menu** — the filter icon next to the Give Kudos button is now a button that opens a menu of independent toggle switches: Hide muted athletes, Ungrouped, No Kudos, and one switch per group. The menu stays open while you flip several switches and is keyboard accessible (arrows, Home/End, Space/Enter, Esc)"
         },
         {
           "type": "added",
-          "text": "**Manual kudos are counted too** — kudos given by clicking Strava's own button anywhere (feed, activity page, athlete profile) now count toward the budget, so it reflects all kudos activity rather than only bulk runs"
+          "text": "**Filtering indicator** — the filter icon pulses while a filtering pass is running"
         },
         {
           "type": "added",
-          "text": "**Kudos Budget section** on the sidebar Home tab — remaining budget, kudos given in the current window, oldest and newest kudo times, and a countdown to when the next slot frees up; refreshes on panel open, tab switch and storage change"
+          "text": "**\"No follow-back\" badge** in the main activity feed for athletes you follow who do not follow you back, derived from the latest Follow Tracker snapshot"
         },
         {
           "type": "added",
-          "text": "**Daily kudos tally** — a rolling 7-day per-day count of kudos given, shown beneath the budget readout and stored in `kudosDailyTally` (keyed by local `YYYY-MM-DD`)"
-        },
-        {
-          "type": "added",
-          "text": "**Settings tab** in the sidebar, consolidating Follow Tracker settings, Bulk Kudos settings and Backup & Restore in one place"
-        },
-        {
-          "type": "added",
-          "text": "**Muted marker on follower/following pages** — muted athletes are flagged with a \"🔇 Muted\" badge on these pages, where muting does not hide rows the way it does in the feed"
-        },
-        {
-          "type": "added",
-          "text": "**Reciprocal-follow badges** on your own followers/following pages, derived from the latest Follow Tracker snapshot — \"Follows you\" on the Following tab, \"Following\" on the Followers tab; not shown until a scan has produced a snapshot"
+          "text": "**\"Muted\" badge in the feed** whenever muted athletes are visible (Hide muted athletes switched off)"
         },
         {
           "type": "changed",
-          "text": "Sidebar header height now matches Strava's own top nav bar, derived from `#global-header .nav-bar` and applied as a `--strava-nav-h` custom property (falls back to 55px), so the panel lines up with the site chrome; the panel title and close button were resized to suit"
+          "text": "The filter dropdown (`Group:` label and selector) is removed in favour of the filter menu; the popup's filter selector still works but sets a single filter, replacing the toggles"
         },
         {
           "type": "changed",
-          "text": "Sidebar toggle button is vertically centred within the nav bar rather than pinned to a fixed offset"
+          "text": "Group-activity (\"rode with\") cards are hidden by muting only when every athlete in the card is muted; if anybody in the card is not muted, the whole card is shown"
         },
         {
           "type": "changed",
-          "text": "Bulk kudos now works from the bottom of the feed upward, so the oldest visible activities are covered first and a run cut short by the rate limit leaves the most recent activities to catch next time"
+          "text": "The old \"show only muted\" feed view is removed; muted athletes are managed through the Hide muted athletes switch"
         },
         {
           "type": "changed",
-          "text": "Sidebar \"Selected Athletes\" tab renamed to \"Home\""
-        },
-        {
-          "type": "changed",
-          "text": "Backup & Restore moved from its own sidebar tab into the new Settings tab"
-        },
-        {
-          "type": "changed",
-          "text": "Backup and restore now run through a single shared engine (`src/backupManager.js`) used by both the sidebar and the popup, so the two surfaces can no longer drift apart"
+          "text": "Removed the hard cap on processed links and observations in the feed; already-processed links are skipped, so work stays bounded by new content"
         },
         {
           "type": "fixed",
-          "text": "Muted athletes are no longer hidden on an athlete's own profile page — every entry there belongs to that athlete, so muting blanked the whole page"
+          "text": "Feed labelling and filtering no longer stop partway down the feed after Strava's UI update — entries deep in the feed are now labelled and filtered"
         },
         {
           "type": "fixed",
-          "text": "Popup backups now include the Follow Tracker full-scan schedule (`ftLastFullScanAt`, `ftFullScanIntervalDays`); the popup had been stripping these as transient state, so they were lost on restore while the sidebar preserved them"
+          "text": "No Kudos filter no longer shows entries that already have kudos given"
         },
         {
           "type": "fixed",
-          "text": "Sidebar close button bounding box sized to match its 16px font (1em × 1em) instead of a fixed 32px box"
+          "text": "The Muted badge now displays next to athlete names in the feed"
         }
       ]
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-11-15",
+      "firefox": "strava-athlete-filters-0.3.0.xpi",
+      "chrome": "strava-athlete-filters-0.3.0.zip",
+      "description": "Release version 0.3.0"
     },
     {
       "version": "0.2.2",
