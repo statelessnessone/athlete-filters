@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Athlete Filters - Browser Extension</title>
+    <title>Athlete Filters - Browser Extension for Strava</title>
+    <meta name="description" content="Group the athletes you follow, filter your Strava feed by group, track who follows you, and give kudos in bulk without hitting limits.">
     <link rel="stylesheet" href="style.css">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-HLRZZ9N1ZY"></script>
@@ -21,7 +22,7 @@
             <div class="sport-icons">
                 🚴 🚵 🏃 🏊 🥾 ⛷️ 🏂 🚣 🛶 🧗 🏋️ 🧘
             </div>
-            <p class="tagline">Organize and filter your Strava feed by creating custom athlete groups</p>
+            <p class="tagline">Take back your Strava feed.</p>
             <nav class="header-nav">
                 <a href="releases/">Releases</a>
                 <a href="support.html">Support</a>
@@ -34,9 +35,9 @@
     <main class="container">
         <section class="hero">
             <div class="value-props">
-                <p>Filter your feed by athlete</p>
-                <p>Focus on training partners</p>
-                <p>Reduce noise in your activity feed</p>
+                <p>Group the athletes you follow and filter your feed down to the ones that matter.</p>
+                <p>See who follows you, who left, and who never followed back.</p>
+                <p>Give kudos in bulk without running into Strava's limits.</p>
             </div>
 
             <a id="installButton" href="#" class="install-button">Install Athlete Filters</a>
@@ -58,33 +59,33 @@
             <div class="feature-grid">
                 <div class="feature">
                     <div class="feature-icon">👥</div>
-                    <h3>Custom Groups</h3>
-                    <p>Create and manage groups of athletes to organize your feed</p>
+                    <h3>Your groups, your feed</h3>
+                    <p>Sort the athletes you follow into groups and filter the dashboard by any combination of them. Add people from the feed, activity pages, follower lists or segment leaderboards.</p>
                 </div>
                 <div class="feature">
                     <div class="feature-icon">🔍</div>
-                    <h3>Smart Filtering</h3>
-                    <p>Filter your feed by group, ungrouped athletes, or activities without kudos</p>
+                    <h3>Filters that build themselves</h3>
+                    <p>Ungrouped shows who you have not sorted yet. No Kudos shows what you have not acknowledged. Mute hides someone without the awkwardness of unfollowing.</p>
                 </div>
                 <div class="feature">
-                    <div class="feature-icon">🏷️</div>
-                    <h3>Group Labels</h3>
-                    <p>See which groups athletes belong to on following/followers pages</p>
+                    <div class="feature-icon">📋</div>
+                    <h3>Follow Tracker</h3>
+                    <p>A running log of who followed you, who left, and who never followed back. Rescans only when your counts actually change.</p>
                 </div>
                 <div class="feature">
-                    <div class="feature-icon">💾</div>
-                    <h3>Backup & Restore</h3>
-                    <p>Export and import your groups for backup or transfer between browsers</p>
+                    <div class="feature-icon">👍</div>
+                    <h3>Bulk kudos, rate-limit aware</h3>
+                    <p>One click covers every activity you have missed. A rolling budget counts every kudos you give, by hand or in bulk, and stops short of Strava's hourly limit so nothing silently fails.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📊</div>
+                    <h3>Kudos at a glance</h3>
+                    <p>Remaining budget, time until the next slot frees up, and a 7-day daily tally.</p>
                 </div>
                 <div class="feature">
                     <div class="feature-icon">🔒</div>
-                    <h3>Privacy First</h3>
-                    <p>All data stored locally in your browser - nothing sent to external servers</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">⚡</div>
-                    <h3>Lightweight</h3>
-                    <p>Minimal performance impact with efficient filtering and caching</p>
+                    <h3>Local and portable</h3>
+                    <p>No account and no servers. Everything stays in your browser. Export a backup file and restore it anywhere.</p>
                 </div>
             </div>
         </section>
@@ -104,14 +105,29 @@
         </section>
 
         <section class="usage">
-            <h2>How to Use</h2>
+            <h2>How it works</h2>
             <ol class="usage-steps">
-                <li><strong>Select Athletes:</strong> Click the <span class="plus-icon">+</span> icon next to athlete names in your feed</li>
-                <li><strong>Create Groups:</strong> Open the sidebar (👥 button) and create a new group</li>
-                <li><strong>Add to Groups:</strong> Add selected athletes to your groups</li>
-                <li><strong>Filter Feed:</strong> Use the dropdown at the top of your feed to filter by group</li>
-                <li><strong>Manage Groups:</strong> Edit, delete, or reorganize groups in the sidebar</li>
+                <li><strong>Open Strava:</strong> Install the extension and go to your Strava dashboard.</li>
+                <li><strong>Select athletes:</strong> Click the <span class="plus-icon">+</span> next to an athlete's name. Select as many as you like.</li>
+                <li><strong>Group them:</strong> Open the sidebar (👥 button) and add them to a new or existing group.</li>
+                <li><strong>Filter:</strong> Use the filter button beside Give Kudos to switch groups and filters on and off.</li>
+                <li><strong>Track follows:</strong> Run the first Follow Tracker scan from the sidebar. Later scans show what changed.</li>
             </ol>
+        </section>
+
+        <section class="faq">
+            <h2>FAQ</h2>
+            <h3>Why did my kudos stop working after a while?</h3>
+            <p>Strava limits how many kudos you can give in an hour (roughly 100, though Strava does not publish the number). Athlete Filters tracks your recent kudos and stops before that point. The sidebar shows how many you have left and when more free up.</p>
+            <br>
+            <h3>Does it see my password or send my data anywhere?</h3>
+            <p>No. It only reads the Strava pages you already have open, and stores its data in your browser's local extension storage.</p>
+            <br>
+            <h3>Will I lose my groups if I switch computers?</h3>
+            <p>Export a backup from Settings and import it on the other machine.</p>
+            <br>
+            <h3>Does muting or grouping someone affect them on Strava?</h3>
+            <p>No. Groups and mutes exist only in the extension. Nobody is notified.</p>
         </section>
 
         <section class="changelog">
@@ -124,6 +140,7 @@
     <footer>
         <div class="container">
             <p>Browser extension for Strava • <a href="LICENSE">MIT License</a></p>
+            <p>Athlete Filters is an independent project and is not affiliated with or endorsed by Strava, Inc.</p>
         </div>
     </footer>
 
