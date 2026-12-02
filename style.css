@@ -287,6 +287,55 @@ footer a:hover {
     text-decoration: underline;
 }
 
+/* Screenshots */
+.shot {
+    margin: 0;
+}
+
+.shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: box-shadow 0.2s;
+}
+
+.shot a:hover img {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+}
+
+.shot figcaption {
+    margin-top: 10px;
+    color: #666;
+    font-size: 15px;
+    text-align: center;
+}
+
+.shot-main {
+    margin-bottom: 30px;
+}
+
+.shot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.shot-note {
+    margin-top: 24px;
+    color: #999;
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .shot-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (max-width: 768px) {
     header h1 {
         font-size: 36px;
